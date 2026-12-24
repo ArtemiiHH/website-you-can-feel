@@ -1,0 +1,449 @@
+:root {
+  --word: #dcdae4;
+  --quiet: #a5a1b2;
+  --line: #3a3842;
+  --hot: #ffa61a;
+  --edge: clamp(1.25rem, 5vw, 5.5rem);
+  --header: 4rem;
+  /* Size of one headline dot, set by layout.ts. */
+  --dot: 24px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: #000;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+}
+
+body {
+  position: relative;
+  color: var(--word);
+  font-family: 'Familjen Grotesk Variable', sans-serif;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);
+  line-height: 1.45;
+  /* Sideways strokes warm the wall; up and down still scrolls. */
+  touch-action: pan-y pinch-zoom;
+}
+
+#surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+#wall {
+  position: absolute;
+  left: 0;
+  display: block;
+}
+
+main,
+footer {
+  position: relative;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h2 {
+  font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.note,
+.actions {
+  color: var(--quiet);
+}
+
+.touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .mouse {
+    display: none;
+  }
+  .touch {
+    display: inline;
+  }
+}
+
+/* Links and buttons */
+
+a {
+  color: inherit;
+}
+
+nav a,
+nav button,
+#camera-bar button,
+#tune button {
+  padding: 0.6em 0;
+  border: 0;
+  background: none;
+  color: var(--word);
+  font: inherit;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+  transition: text-decoration-color 150ms;
+}
+
+nav button,
+#camera-bar button,
+#tune button,
+nav a:hover,
+a.held {
+  text-decoration-color: var(--hot);
+}
+
+a.held,
+button.held:not(.button),
+nav button:hover,
+#camera-bar button:hover,
+#tune button:hover {
+  color: var(--hot);
+}
+
+.button {
+  padding: 0.6em 1.1em;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  background: var(--word);
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms;
+}
+
+/* .held: a hand in front of the camera is on it. */
+.button.held {
+  background: var(--hot);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--hot);
+  }
+}
+
+.button:active {
+  background: #ffe45c;
+}
+
+.button[aria-disabled='true'] {
+  background: var(--quiet);
+  cursor: progress;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hot);
+  outline-offset: 4px;
+}
+
+/* Header */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header);
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--line);
+  background: #000;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+header nav {
+  display: flex;
+  gap: 2rem;
+}
+
+/* Tuning panel */
+
+#tune {
+  position: fixed;
+  top: var(--header);
+  right: 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.9rem;
+  width: min(20rem, 100vw);
+  padding: 1.25rem 1.5rem 0.75rem;
+  border: solid var(--line);
+  border-width: 0 0 1px 1px;
+  background: #000;
+  font-size: 1rem;
+}
+
+#tune label {
+  display: grid;
+  gap: 0.25em;
+}
+
+#tune p {
+  display: flex;
+  gap: 1.5rem;
+}
+
+input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--hot);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--hot);
+}
+
+/* Camera status */
+
+#camera-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  max-width: 100vw;
+  padding: 0.4rem 1.5rem calc(0.4rem + env(safe-area-inset-bottom)) var(--edge);
+  border: solid var(--line);
+  border-width: 1px 1px 0 0;
+  background: #000;
+  font-size: 1rem;
+}
+
+#camera-bar button {
+  flex: none;
+}
+
+/* Hero */
+
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header));
+  padding: calc(var(--dot) * 2) var(--edge);
+}
+
+/* The headline leaves a gap to the right of FEEL, 18 dots down. */
+.lead {
+  position: absolute;
+  top: calc(var(--dot) * 20 + 10px);
+  left: calc(var(--edge) + var(--dot) * 25);
+  right: var(--edge);
+  max-width: 27em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1em;
+  margin-top: 1em;
+}
+
+/* Sections */
+
+section:not(.hero) {
+  padding: clamp(5rem, 11vw, 10rem) var(--edge);
+}
+
+.intro {
+  width: fit-content;
+  max-width: 38rem;
+}
+
+.intro p {
+  max-width: 30em;
+  margin-top: 1em;
+}
+
+.intro h2 {
+  max-width: 7.4em;
+}
+
+.materials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  margin-top: clamp(3.5rem, 6vw, 6rem);
+}
+
+.materials [data-quiet] {
+  max-width: 21em;
+  margin-top: 2.5rem;
+}
+
+.materials p {
+  margin-top: 0.3em;
+  color: var(--quiet);
+}
+
+#hand {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.preview {
+  height: clamp(26rem, 44vw, 42rem);
+}
+
+/* Footer */
+
+footer {
+  border-top: 1px solid var(--line);
+  background: #000;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1.5rem 3rem;
+  padding: 3.5rem var(--edge) 3rem;
+}
+
+.sign-off {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+
+footer .note {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  header nav a {
+    display: none;
+  }
+
+  .materials,
+  #hand,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .materials {
+    gap: 5rem;
+  }
+
+  .preview {
+    height: 28rem;
+  }
+}
+
+/* Same test as layout.ts: portrait screens get narrow letters with the text below. */
+@media (max-aspect-ratio: 95/100) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 2rem;
+  }
+
+  .lead {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Without WebGL2 the page is plain text. */
+.no-wall :is(#surface, #open, [data-art], .preview, .actions) {
+  display: none;
+}
+
+.no-wall h1 {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  white-space: normal;
+  font-size: clamp(3rem, 14vw, 11rem);
+  line-height: 0.95;
+}
+
+.no-wall .lead {
+  position: static;
+  margin-top: 2rem;
+}

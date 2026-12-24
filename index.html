@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="A page made of pixels that warm where you touch them, spread the heat, and cool when you leave." />
+    <title>Website you can feel</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%234b0f86' d='M0 0h4v4H0z'/><path fill='%23ff6a1a' d='M1 1h3v3H1z'/><path fill='%23ffe45c' d='M2 2h1v1H2z'/></svg>" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <!-- The wall is as tall as the page and scrolls with it. -->
+    <div id="surface" aria-hidden="true"><canvas id="wall"></canvas></div>
+
+    <header>
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 4 4" aria-hidden="true"><path fill="#4b0f86" d="M0 0h4v4H0z" /><path fill="#ff6a1a" d="M1 1h3v3H1z" /><path fill="#ffe45c" d="M2 2h1v1H2z" /></svg>
+        Website you can feel
+      </a>
+      <nav aria-label="Main">
+        <a href="#materials">Materials</a>
+        <a href="#hand">Your hand</a>
+        <button type="button" id="open" aria-expanded="false" aria-controls="tune">Tune the heat</button>
+      </nav>
+    </header>
+
+    <form id="tune" aria-label="Tune the heat" hidden>
+      <label>Pixel size <input type="range" name="cell" min="8" step="any" /></label>
+      <label>Cooling speed <input type="range" name="cooling" min="0.2" max="3" step="0.05" /></label>
+      <label>Spread <input type="range" name="spread" min="0" max="1" step="0.02" /></label>
+      <label>Dither <input type="range" name="dither" min="0" max="2" step="0.05" /></label>
+      <p>
+        <button type="button" id="close">Done</button>
+        <button type="button" id="reset">Reset</button>
+      </p>
+    </form>
+
+    <div id="camera-bar" hidden>
+      <p id="camera-status" role="status"></p>
+      <button type="button" id="camera-off">Turn off camera</button>
+    </div>
+
+    <!-- data-art: drawn by the wall. data-quiet: the wall goes black behind this text. -->
+    <main id="top">
+      <section class="hero">
+        <h1>Website you can feel</h1>
+        <div class="headline" data-art="headline" aria-hidden="true"></div>
+        <div class="lead" data-quiet>
+          <p>
+            <span class="mouse">Run your cursor across the page, or click to send a wave.</span>
+            <span class="touch">Run your finger across the page, or tap to send a wave.</span>
+            It warms where you touch, then cools.
+          </p>
+          <p class="actions">
+            <button type="button" class="button" data-camera>Use your hand</button>
+            <span>Uses your camera. The video stays on your device.</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="materials" aria-labelledby="materials-title">
+        <div class="intro" data-quiet>
+          <h2 id="materials-title">Everything holds heat differently</h2>
+          <p>Stroke each one and see how long your touch lasts.</p>
+        </div>
+        <div class="materials">
+          <article>
+            <div data-art="paper" role="img" aria-label="A sheet of paper made of pixels"></div>
+            <div data-quiet>
+              <h3>Paper</h3>
+              <p>Forgets at once. Your touch is gone before you lift your hand.</p>
+            </div>
+          </article>
+          <article>
+            <div data-art="iron" role="img" aria-label="An iron pan made of pixels"></div>
+            <div data-quiet>
+              <h3>Iron</h3>
+              <p>Passes it on. Warm one edge and the heat runs through the pan.</p>
+            </div>
+          </article>
+          <article>
+            <div data-art="stone" role="img" aria-label="A stone made of pixels"></div>
+            <div data-quiet>
+              <h3>Stone</h3>
+              <p>Holds on. Scroll away, come back, and your touch is still there.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="hand" aria-labelledby="hand-title">
+        <div class="intro" data-quiet>
+          <h2 id="hand-title">Use your bare hand</h2>
+          <p>
+            Turn on your camera and hold up your hand. A cloud of heat follows it around the page.
+            Pinch your thumb and finger together to click.
+          </p>
+          <p class="actions">
+            <button type="button" class="button" data-camera>Use your hand</button>
+          </p>
+          <p class="note">
+            The camera starts only when you ask. The video is read on your device and never uploaded.
+          </p>
+        </div>
+        <div class="preview" id="preview" role="img" aria-label="A cloud of heat drifting through the pixels"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p class="sign-off">The page cools when you leave.</p>
+        <nav aria-label="Footer">
+          <a href="#materials">Materials</a>
+          <a href="#hand">Your hand</a>
+          <a href="#top">Back to top</a>
+        </nav>
+        <p class="note">Everything runs in your browser. Nothing you touch is recorded.</p>
+      </div>
+    </footer>
+  </body>
+</html>

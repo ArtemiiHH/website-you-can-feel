@@ -1,0 +1,20 @@
+{
+  "name": "website-you-can-feel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "ogl": "^1.0.11"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
